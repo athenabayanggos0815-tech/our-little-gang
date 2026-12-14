@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4efe7">
+<title>Our Little Group — Photo IDs</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+:root{--ink:#25251f;--muted:#77766f;--paper:#f4efe7;--card:#fffdf8;--line:#e8e1d6;--orange:#ed704b;--green:#557762;--shadow:0 18px 46px #40352612}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh}
+button{font:inherit;color:inherit}
+.page{max-width:1220px;margin:auto;padding:35px 38px 55px}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;border-bottom:1px solid #ded7cb}
+.brand{font-size:12px;letter-spacing:.15em;font-weight:700;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.brand-mark{display:grid;place-items:center;width:28px;height:28px;background:var(--ink);color:white;border-radius:50%;font-size:13px}
+.edition{font:11px 'DM Mono',monospace;color:var(--muted)}
+.intro{display:flex;align-items:end;justify-content:space-between;padding:45px 0 28px;gap:24px}
+.eyebrow{color:var(--orange);font:11px 'DM Mono',monospace;letter-spacing:.13em;text-transform:uppercase;margin:0 0 10px}
+.intro h1{font:600 clamp(35px,5vw,55px)/1.03 'Playfair Display',serif;letter-spacing:-.035em;margin:0}
+.intro p{color:var(--muted);font-size:14px;line-height:1.6;margin:12px 0 0}
+.hint{font:11px 'DM Mono',monospace;color:var(--muted);display:flex;align-items:center;gap:9px;margin-bottom:5px;white-space:nowrap}
+.hint i{width:8px;height:8px;border-radius:50%;background:var(--orange);display:inline-block;box-shadow:0 0 0 4px #ed704b20}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}
+.person{padding:0;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;cursor:pointer;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s;animation:enter .55s both;animation-delay:calc(var(--n)*.065s)}
+.person:hover,.person:focus-visible{transform:translateY(-6px);box-shadow:0 24px 44px #4035261d;border-color:#d2c5b4;outline:none}
+.photo{height:226px;position:relative;overflow:hidden;background:var(--tone)}
+.photo>img{display:block;width:100%;height:100%;object-fit:cover}
+.photo-tag{position:absolute;top:12px;left:12px;padding:6px 8px;background:#fffdf8e8;border:1px solid #ffffffaa;border-radius:4px;font:9px 'DM Mono',monospace;letter-spacing:.07em;color:#4a4942}
+.number{position:absolute;right:12px;bottom:10px;color:#fff;font:10px 'DM Mono',monospace;text-shadow:0 1px 5px #333}
+.info{padding:15px 15px 14px}
+.name{font:600 19px/1.1 'Playfair Display',serif;margin:0 0 7px}
+.role{font-size:11px;color:var(--muted);margin:0 0 15px}
+.card-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:11px;color:var(--muted);font:9px 'DM Mono',monospace;letter-spacing:.06em}
+.open-icon{width:24px;height:24px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--ink);font-size:14px;transition:background .18s,color .18s,border .18s}
+.person:hover .open-icon{background:var(--ink);border-color:var(--ink);color:white}
+.bottom{display:flex;justify-content:space-between;align-items:center;margin-top:23px;padding-top:16px;border-top:1px solid #ded7cb;color:var(--muted);font:10px 'DM Mono',monospace;letter-spacing:.06em}
+.bottom strong{font-weight:500;color:var(--green)}
+.modal{position:fixed;inset:0;background:#211f1bd9;z-index:3;display:none;place-items:center;padding:20px;backdrop-filter:blur(5px)}
+.modal.show{display:grid;animation:fade .18s}
+.dialog{position:relative;width:min(450px,100%);border-radius:18px;background:var(--card);overflow:hidden;box-shadow:0 25px 100px #0005;animation:rise .24s}
+.dialog-top{display:flex;justify-content:space-between;align-items:center;padding:18px 21px;border-bottom:1px solid var(--line);font:10px 'DM Mono',monospace;letter-spacing:.1em;color:var(--muted)}
+.close{border:1px solid var(--line);background:transparent;border-radius:50%;width:30px;height:30px;font-size:17px;cursor:pointer}
+.close:hover{background:var(--ink);color:white}
+.detail{display:grid;grid-template-columns:155px 1fr;min-height:206px}
+.detail-photo{background:var(--tone)}
+.detail-photo img{width:100%;height:100%;display:block;object-fit:cover}
+.detail-copy{padding:23px 20px}
+.detail-copy h2{font:600 27px 'Playfair Display',serif;margin:5px 0}
+.detail-copy .role{margin:0 0 20px}
+.detail-copy dl{display:grid;grid-template-columns:1fr 1.2fr;gap:10px 8px;margin:0;font-size:11px}
+.detail-copy dt{font:9px 'DM Mono',monospace;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.detail-copy dd{margin:0;font-weight:600}
+.qrline{border-top:1px dashed var(--line);margin:0 21px;padding:13px 0;display:flex;justify-content:space-between;align-items:center;font:9px 'DM Mono',monospace;color:var(--muted);letter-spacing:.07em}
+.qr{display:grid;grid-template-columns:repeat(5,4px);grid-template-rows:repeat(5,4px);gap:1px}
+.qr i{background:var(--ink)}
+.qr i:nth-child(2n),.qr i:nth-child(5n){background:transparent}
+.qr i:nth-child(7),.qr i:nth-child(8),.qr i:nth-child(12),.qr i:nth-child(16),.qr i:nth-child(19),.qr i:nth-child(22){background:var(--orange)}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:970px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:250px}}
+@media(max-width:620px){.page{padding:22px 17px 35px}.intro{padding:34px 0 22px;align-items:start;flex-direction:column;gap:16px}.intro h1{font-size:42px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.photo{height:210px}.info{padding:12px}.name{font-size:17px}.role{font-size:10px}.bottom{font-size:8px}.edition{font-size:9px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.photo{height:265px}.detail{grid-template-columns:115px 1fr}.detail-copy{padding:18px 13px}.detail-copy h2{font-size:22px}}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">✳</span> Little ID Studio</div>
+  <div class="edition">PORTRAIT SERIES &nbsp; / &nbsp; 001—005</div>
+</header>
+
+<section class="intro">
+  <div>
+    <p class="eyebrow">OUR LITTLE GROUP</p>
+    <h1>Meet our<br>little group.</h1>
+    <p>Five classmates, five photo IDs.<br>Click a portrait to get to know everyone.</p>
+  </div>
+  <div class="hint"><i></i> CLICK A PORTRAIT TO EXPLORE</div>
+</section>
+
+<section class="grid" id="people" aria-label="Five people"></section>
+
+<footer class="bottom">
+  <span>OUR CLASS PHOTO ID COLLECTION</span>
+  <strong>FIVE PEOPLE &nbsp; · &nbsp; ONE LITTLE GROUP</strong>
+</footer>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+  <div class="dialog">
+    <div class="dialog-top">
+      <span id="cardTitle">MEMBER PROFILE</span>
+      <button class="close" id="close" aria-label="Close">×</button>
+    </div>
+    <div class="detail" id="detail"></div>
+    <div class="qrline">
+      <span>GROUP MEMBER &nbsp;·&nbsp; PHOTO ID</span>
+      <span class="qr" aria-hidden="true"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+const people=[
+  {name:'Athena Bayanggos',photo:'athena.jpg',tone:'#eee7fa',facts:[
+    ['From','City of Batac, Quiling Norte'],
+    ['Also called','Calli or Tina'],
+    ['School','ICA · Grade 8 · St. Faustina · Age 13'],
+    ['Likes','Gaming, sleeping, anime, and Genshin Impact'],
+    ['Favorites','Lavender and gold · “Casual” by Chappell'],
+    ['Quote','“In this town, everyone goes to parties except me.”']
+  ]},
+  {name:'Jam Dalinoc',photo:'jam.jpg',tone:'#dbe0df',facts:[
+    ['From','City of Batac · Sumader'],
+    ['Also called','Jammy and Jamorant'],
+    ['School','ICA · Grade 8 · Age 14'],
+    ['Likes','Dancing, making projects, sleeping, and watching'],
+    ['On repeat','“Stuck” · LANY'],
+    ['Quote','“Pinagtagpo pero hindi itinadhana.”']
+  ]},
+  {name:'Mark Belonta',photo:'mark.jpg',tone:'#d9e7f6',facts:[
+    ['Also called','Rene and Kalbo'],
+    ['School','ICA · Grade 8 · St. Faustina · Age 13'],
+    ['From','City of Batac · Tabug'],
+    ['Likes','Basketball and sleeping'],
+    ['On repeat','“Ako ang Bagyo” · SHEAN'],
+    ['Quote','“It’s not the size of the player, but the size of the hustle.”']
+  ]},
+  {name:'Princess Aglipay',photo:'princess.jpg',tone:'#dceffc',facts:[
+    ['From','Curriamo · San Simeon'],
+    ['Also called','Incess or Cess'],
+    ['School','ICA · Grade 8 · St. Faustina · Age 14'],
+    ['Likes','Playing softball and drawing'],
+    ['Favorites','Light blue and light purple'],
+    ['Quote','“I love the way my heart feels whenever you’re near—safe, happy, and completely captivated.”']
+  ]},
+  {name:'Reinnel Villasan',photo:'reinniel.jpg',tone:'#d8d8d8',facts:[
+    ['From','City of Batac · Rayuray'],
+    ['Also called','Gold'],
+    ['School','ICA · Grade 8 · St. Faustina'],
+    ['Favorites','Black and blue'],
+    ['Fun fact','“I balance brute force with pattern recognition.”']
+  ]}
+];
+
+const host=document.querySelector('#people');
+
+people.forEach((person,index)=>{
+  const card=document.createElement('button');
+  card.className='person';
+  card.style.setProperty('--n',index);
+  card.style.setProperty('--tone',person.tone);
+  card.setAttribute('aria-label',`Open ${person.name}'s ID card`);
+  card.innerHTML=`
+    <div class="photo">
+      <img src="${person.photo}" alt="Photo of ${person.name}">
+      <span class="photo-tag">PHOTO ID</span>
+      <span class="number">NO. 0${index+1}</span>
+    </div>
+    <div class="info">
+      <h2 class="name">${person.name}</h2>
+      <p class="role">ICA · Grade 8</p>
+      <div class="card-foot"><span>VIEW ID CARD</span><span class="open-icon">↗</span></div>
+    </div>`;
+  card.addEventListener('click',()=>openCard(person,index));
+  host.appendChild(card);
+});
+
+const modal=document.querySelector('#modal');
+
+function openCard(person,index){
+  document.querySelector('#cardTitle').textContent=`PHOTO ID  /  00${index+1}`;
+  document.querySelector('#detail').innerHTML=`
+    <div class="detail-photo">
+      <img src="${person.photo}" alt="Photo of ${person.name}">
+    </div>
+    <div class="detail-copy">
+      <p class="eyebrow">Our Little Group</p>
+      <h2 id="modalName">${person.name}</h2>
+      <p class="role">ICA · Grade 8</p>
+      <dl>${person.facts.map(([label,value])=>`<dt>${label}</dt><dd>${value}</dd>`).join('')}</dl>
+    </div>`;
+  modal.classList.add('show');
+  document.querySelector('#close').focus();
+}
+
+function closeCard(){modal.classList.remove('show')}
+
+document.querySelector('#close').addEventListener('click',closeCard);
+modal.addEventListener('click',event=>{if(event.target===modal)closeCard()});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeCard()});
+</script>
+</body>
+</html>
